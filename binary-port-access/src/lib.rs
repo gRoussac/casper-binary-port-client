@@ -422,7 +422,10 @@ pub async fn try_speculative_execution(
     node_address: &str,
     transaction: Transaction,
 ) -> Result<SpeculativeExecutionResult, Error> {
-    let request = Command::TrySpeculativeExec { transaction };
+    let request = Command::TrySpeculativeExec {
+        transaction,
+        block_identifier: None,
+    };
     let response = send_request(node_address, request).await?;
 
     check_error_code(&response)?;
